@@ -18,7 +18,7 @@ Open [http://127.0.0.1:8001/chart](http://127.0.0.1:8001/chart). Pick a series, 
 
 Click **Use this template** on GitHub. Prepare a **public** CSV with the header `series,date,value`, ISO dates (`YYYY-MM-DD`), numeric values, and one row per series/date. Run `python build_snapshot.py path/to/public.csv` and restart or redeploy. Change the chart in `src/templates/pages/chart.html` and `src/static/chart.js`.
 
-The build emits SQLite for browsing and one JSON file per series for the chart. The chart HTML points directly to the generated URLs. Each URL contains a SHA-256 of its JSON bytes, so unchanged series keep their cached URL and changed series get a new one. Build outputs are ignored by Git. Build in a fresh checkout for a clean deploy; to support already-open clients across deployments, keep previous assets available during the transition.
+The build emits SQLite for browsing and one JSON file per series for the chart. The chart HTML points directly to the generated URLs. Each URL contains a SHA-256 of its JSON bytes, so unchanged series keep the same URL and changed series get a new one. Build outputs are ignored by Git. Build in a fresh checkout for a clean deploy; to support already-open clients across deployments, keep previous assets available during the transition.
 
 ## Cache behavior
 
@@ -38,7 +38,7 @@ For **Wasmer Edge**, the sample manifests mirror the Python/WASIX configuration 
 
 1. Use the Python 3.12 setup above to build the repository, then copy `wasmer.example.toml` to `wasmer.toml` and `app.example.yaml` to `app.yaml`.
 2. Replace `YOUR_NAMESPACE` in both files with your Wasmer namespace, and choose an app and package name. Review the mounted `src`, `build`, `edge`, and dependency directories before publishing.
-3. Log in to Wasmer and run `wasmer deploy`. The example opts in to the [Wasmer Edge CDN cache](https://docs.wasmer.io/edge/learn/cdn-cache/).
+3. Log in to Wasmer and run `wasmer deploy`. The example opts in to the [Wasmer Edge CDN cache](https://docs.wasmer.io/edge/learn/cdn-cache/#how-it-works). Wasmer starts a fresh CDN cache for each app version, even when a JSON URL is unchanged. Expect a miss on the first request to a cold edge after deploying.
 4. Open `/chart`, copy **View JSON**'s URL, and GET it twice from the same location:
 
    ```sh
