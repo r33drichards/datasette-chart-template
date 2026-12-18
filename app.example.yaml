@@ -1,0 +1,10 @@
+kind: wasmer.io/App.v0
+name: datasette-chart
+owner: YOUR_NAMESPACE
+package: .
+env:
+  PYTHONPATH: /pkgs
+  APP_ROOT: /
+capabilities:
+  cdn_cache:
+    enabled: true

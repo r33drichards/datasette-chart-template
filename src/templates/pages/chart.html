@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Observations{% endblock %}
+{% block content %}
+<h1>Observations</h1>
+<p>Synthetic monthly data. <a href="/observations/observations">Browse the source table</a>.</p>
+<p><label>Series <select id="series">
+{% include "_chart_series.html" %}
+</select></label></p>
+<p id="chart-status" role="status">Loading chart…</p>
+<svg id="chart" hidden viewBox="0 0 640 280" role="img" style="width:100%;max-width:760px"></svg>
+<p><a id="chart-json" hidden>View JSON</a></p>
+<script src="/chart-static/chart.js" defer></script>
+{% endblock %}

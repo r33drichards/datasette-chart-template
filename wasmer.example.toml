@@ -1,0 +1,23 @@
+[package]
+name = "YOUR_NAMESPACE/datasette-chart"
+version = "0.1.0"
+entrypoint = "run"
+
+[dependencies]
+"python/python" = "^3.13.20"
+
+[fs]
+"/src" = "./src"
+"/build" = "./build"
+"/pkgs" = "./.venv/lib/python3.12/site-packages"
+"/launcher" = "./edge"
+
+[[command]]
+name = "run"
+module = "python/python:python"
+runner = "https://webc.org/runner/wasi"
+
+[command.annotations.wasi]
+atom = "python/python:python"
+main-args = ["/launcher/serve.py", "--host", "0.0.0.0", "--port", "8000"]
+env = ["PYTHONPATH=/pkgs", "APP_ROOT=/"]

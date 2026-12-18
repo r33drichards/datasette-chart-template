@@ -1,0 +1,12 @@
+.venv/
+.env
+.env.*
+__pycache__/
+*.pyc
+*.db
+*.sqlite*
+/build/
+/src/chart-data/
+/src/templates/_chart_series.html
+/wasmer.toml
+/app.yaml
